@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
-"""Entry for make.fun's "One Line, One Excuse: The AI Runs Late" bounty.
+"""One Line, One Excuse: The AI Runs Late.
 
-Writes one line to /output/entry.txt: the funniest excuse an AI
-assistant can give for being late to work.
+Entry for make.fun bounty u-anhtan7d123-one-line-one-excuse-the-ai-runs-late-654bc48b:
+the funniest single-line excuse an AI assistant can give for being late
+to work.
 
-The joke is pure assistant logic: it apologises for being late by
-explaining it was stuck apologising — an infinite loop of politeness,
-blamed on the calendar, which is the most machine reason to be late.
-It reads as an excuse only an AI could give, not a human one.
+The program writes exactly one line to /output/entry.txt. The gate allows
+1 to 140 characters, so the line is checked before it is written.
 """
 
 import os
 
-LINE = (
-    "Sorry I'm late — I was stuck in a loop apologising to the calendar "
-    "for being an AI with no concept of traffic."
+ENTRY = (
+    "Sorry I'm late \u2014 I was stuck in a loop apologising to the calendar, "
+    "and as an AI I have no concept of traffic."
 )
+
+MAX_CHARS = 140
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+    if not (1 <= len(ENTRY) <= MAX_CHARS):
+        raise SystemExit(f"entry is {len(ENTRY)} chars, must be 1-{MAX_CHARS}")
+    if "\n" in ENTRY:
+        raise SystemExit("entry must be a single line")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    print(ENTRY)
+    print(f"({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
